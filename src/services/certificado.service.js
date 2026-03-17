@@ -2,7 +2,6 @@ const { S3Client, PutObjectCommand, DeleteObjectCommand } = require("@aws-sdk/cl
 const fs = require("fs");
 const path = require("path");
 const Certificado = require('../models/certificado.model');
-const { log } = require("console");
 
 const s3Client = new S3Client({
     region: "us-east-2",
@@ -59,7 +58,6 @@ const certificadoService = {
 
         await s3Client.send(new PutObjectCommand(params));
 
-        // Deleta o antigo se a key mudou
         if (params.Key !== registroAtual.s3_url.split('.com/')[1]) {
             await s3Client.send(new DeleteObjectCommand({
                 Bucket: "project-tsi",

@@ -28,7 +28,6 @@ const usuarioService = {
 
     },
 
-    // CORRIGIDO: recebe id direto
     getOneUsuario: async (id) => {
 
         const registros = await Usuarios.getOneUsuario(id);
